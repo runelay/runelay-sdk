@@ -1,3 +1,14 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/runelay/runelay-sdk/main/.github/assets/banner-dark.png" />
+  <img src="https://raw.githubusercontent.com/runelay/runelay-sdk/main/.github/assets/banner-light.png" alt="runelay SDKs: your workspace, in code" width="100%" />
+</picture>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@runelay/sdk"><img alt="npm" src="https://img.shields.io/npm/v/@runelay/sdk?style=flat-square&label=npm&color=cb3837" /></a>
+  <a href="https://github.com/runelay/runelay-sdk/blob/main/LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-f0a050?style=flat-square" /></a>
+  <a href="https://github.com/runelay/runelay-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/runelay/runelay-sdk/ci.yml?branch=main&style=flat-square&label=CI" /></a>
+</p>
+
 # @runelay/sdk
 
 Typed TypeScript client for runelay: call the tools of your connected sources, and read and write memories, skills and context from your own code.

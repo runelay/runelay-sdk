@@ -9,3 +9,4 @@ All notable changes to this package are documented here. The format follows [Kee
 - First release: `Runelay` client with `tools` (list, execute, types), `memories` (list, get, create, update, delete), `skills` (list, get) and `context` (search, brief).
 - Errors `RunelayError`, `ApprovalRequiredError` and `RunelayValidationError`, with arguments validated before any request is sent.
 - Typed tool inputs from `runelay generate`.
+- Docs: banner and badges in the package README.
