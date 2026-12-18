@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/runelay/runelay-sdk/main/.github/assets/banner-light.png" alt="runelay SDKs: your workspace, in code" width="100%" />
+
+<p align="center">
+  <a href="https://pypi.org/project/runelay/"><img alt="PyPI" src="https://img.shields.io/pypi/v/runelay?style=flat-square&label=pypi&color=3775a9" /></a>
+  <a href="https://github.com/runelay/runelay-sdk/blob/main/LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-f0a050?style=flat-square" /></a>
+  <a href="https://github.com/runelay/runelay-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/runelay/runelay-sdk/ci.yml?branch=main&style=flat-square&label=CI" /></a>
+</p>
+
 # runelay
 
 Typed Python client for [runelay](https://runelay.com): call the tools of your connected sources, and read and write memories, skills and context.
