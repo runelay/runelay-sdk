@@ -1,0 +1,61 @@
+{
+  "name": "@runelay/sdk",
+  "version": "0.1.0",
+  "description": "Typed TypeScript client for runelay: tools, memories, skills and context.",
+  "keywords": [
+    "runelay",
+    "sdk",
+    "mcp",
+    "agents",
+    "ai",
+    "tools",
+    "memory",
+    "skills",
+    "typescript"
+  ],
+  "homepage": "https://github.com/runelay/runelay-sdk/tree/main/node#readme",
+  "bugs": {
+    "url": "https://github.com/runelay/runelay-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/runelay/runelay-sdk.git",
+    "directory": "node"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "bun test",
+    "lint": "biome ci .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
