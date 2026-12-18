@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "runelay"
+version = "0.1.0"
+description = "Typed Python client for runelay: tools, memories, skills and context."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "runelay" }]
+keywords = ["runelay", "sdk", "mcp", "agents", "ai", "tools", "memory", "skills"]
+dependencies = ["httpx>=0.27"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://runelay.com"
+Documentation = "https://docs.runelay.com"
+Source = "https://github.com/runelay/runelay-sdk/tree/main/python"
+Issues = "https://github.com/runelay/runelay-sdk/issues"
+Changelog = "https://github.com/runelay/runelay-sdk/blob/main/python/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["runelay"]
+
+[tool.hatch.build.targets.sdist]
+include = ["runelay", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF", "C4", "PT", "RET", "TC"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

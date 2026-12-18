@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/runelay/runelay-sdk/security/advisories/new
+    about: Please report security issues privately.
+  - name: runelay server, CLI or app
+    url: https://github.com/runelay/runelay/issues
+    about: Issues outside the SDKs go to the runelay repository.

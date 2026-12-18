@@ -1,0 +1,86 @@
+name: Release node
+run-name: "Release node · @runelay/sdk v${{ inputs.version }}${{ inputs.hold && ' (hold)' || '' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version of @runelay/sdk to publish, e.g. 0.1.0 (npm versions are immutable)"
+        required: true
+      hold:
+        description: "Publish under the next dist-tag instead of latest"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-node
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish · @runelay/sdk${{ inputs.hold && ' (next)' || ' (latest)' }}
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RAW_VERSION: ${{ inputs.version }}
+      TAG: ${{ inputs.hold && 'next' || 'latest' }}
+    defaults:
+      run:
+        working-directory: node
+    steps:
+      - name: Normalize the version
+        id: version
+        working-directory: .
+        run: |
+          version="${RAW_VERSION#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::\"$RAW_VERSION\" is not a version like 0.1.0"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Set up node for npm
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Lint and test the SDK
+        run: |
+          bunx biome ci .
+          bun run typecheck
+          bun test
+      - name: Stamp the release version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+      - name: Build the SDK
+        run: |
+          rm -rf dist
+          bun run build
+      - name: Publish to npm
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm view "@runelay/sdk@$VERSION" version > /dev/null 2>&1; then
+            echo "@runelay/sdk@$VERSION is already on npm, moving $TAG to it"
+            npm dist-tag add "@runelay/sdk@$VERSION" "$TAG"
+            exit 0
+          fi
+          npm publish --provenance --access public --tag "$TAG"
+          echo "### @runelay/sdk $VERSION published under $TAG" >> "$GITHUB_STEP_SUMMARY"
