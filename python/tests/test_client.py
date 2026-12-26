@@ -166,9 +166,9 @@ def test_skills_and_context() -> None:
     recorder = Recorder(payload=ok([]))
     client = client_with(recorder)
 
-    client.skills.list(enabled=False)
+    client.skills.list(enabled=False, folder="f1")
     assert recorder.last.url.path == "/v1/skills"
-    assert recorder.last.url.params["enabled"] == "false"
+    assert recorder.last.url.params == httpx.QueryParams({"enabled": "false", "folder": "f1"})
 
     client.skills.get("deploy")
     assert recorder.last.url.path == "/v1/skills/deploy"
@@ -179,6 +179,16 @@ def test_skills_and_context() -> None:
 
     client.context.brief(client="codex", scope="index")
     assert recorder.last.url.params == httpx.QueryParams({"client": "codex", "scope": "index"})
+
+
+def test_details_have_folder_and_origin() -> None:
+    client = client_with(Recorder(payload=ok({"folderId": "f1", "receivedFrom": "acme.runelay.cloud"})))
+
+    skill = client.skills.get("deploy")
+    memory = client.memories.get("notes")
+
+    assert (skill["folderId"], skill["receivedFrom"]) == ("f1", "acme.runelay.cloud")
+    assert memory["receivedFrom"] == "acme.runelay.cloud"
 
 
 def test_tools_execute_and_types() -> None:

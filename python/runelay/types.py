@@ -50,6 +50,7 @@ class Memory(MemoryListItem):
     links: list[str]
     backlinks: list[str]
     brokenLinks: list[str]
+    receivedFrom: str | None
     createdAt: str
 
 
@@ -60,6 +61,7 @@ class SkillListItem(TypedDict):
     enabled: bool
     fileCount: int
     visibility: Visibility
+    folderId: str | None
     updatedAt: str
 
 
@@ -71,6 +73,7 @@ class SkillFileRef(TypedDict):
 class Skill(SkillListItem):
     body: str
     files: list[SkillFileRef]
+    receivedFrom: str | None
     createdAt: str
 
 
