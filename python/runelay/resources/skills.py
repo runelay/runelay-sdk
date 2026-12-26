@@ -13,6 +13,7 @@ class Skills(Resource):
         query: str | None = None,
         enabled: bool | None = None,
         visibility: Visibility | None = None,
+        folder: str | None = None,
         cursor: int | None = None,
         limit: int | None = None,
     ) -> Page[SkillListItem]:
@@ -23,6 +24,7 @@ class Skills(Resource):
                 "query": query,
                 "enabled": enabled,
                 "visibility": visibility,
+                "folder": folder,
                 "cursor": optional_cursor(cursor),
                 "limit": optional_limit(limit),
             },

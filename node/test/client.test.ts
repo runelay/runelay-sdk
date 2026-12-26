@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { ApprovalRequiredError, type Memory, Runelay, RunelayError, RunelayValidationError } from "../src/index.js";
+import {
+  ApprovalRequiredError,
+  type Memory,
+  Runelay,
+  RunelayError,
+  RunelayValidationError,
+  type Skill,
+} from "../src/index.js";
 import { optionalArgs, requireLang, resolveBaseURL } from "../src/validation.js";
 import { failed, ok, stubFetch } from "./support.js";
 
@@ -111,11 +118,32 @@ describe("envelope", () => {
       links: [],
       backlinks: [],
       brokenLinks: [],
+      receivedFrom: null,
       createdAt: "2026-12-17T00:00:00Z",
     };
     const { fetch } = ok(memory);
     const client = new Runelay({ apiKey: "rnl_key", baseURL: "acme", fetch });
     expect(await client.memories.get("a")).toEqual(memory);
+  });
+
+  test("resolves to a skill with its folder and origin", async () => {
+    const skill: Skill = {
+      slug: "deploy",
+      name: "Deploy",
+      description: "",
+      enabled: true,
+      fileCount: 0,
+      visibility: "shared",
+      folderId: "f1",
+      updatedAt: "2026-12-25T00:00:00Z",
+      body: "b",
+      files: [],
+      receivedFrom: "acme.runelay.cloud",
+      createdAt: "2026-12-25T00:00:00Z",
+    };
+    const { fetch } = ok(skill);
+    const client = new Runelay({ apiKey: "rnl_key", baseURL: "acme", fetch });
+    expect(await client.skills.get("deploy")).toEqual(skill);
   });
 
   test("throws RunelayError with the API error fields", async () => {
@@ -244,12 +272,12 @@ describe("resources", () => {
   test("skills and context hit their routes", async () => {
     const { calls, fetch } = stubFetch(200, { data: null, error: null });
     const client = new Runelay({ apiKey: "rnl_key", baseURL: "acme", fetch });
-    await client.skills.list({ enabled: true });
+    await client.skills.list({ enabled: true, folder: "f1" });
     await client.skills.get("deploy");
     await client.context.search({ query: "billing", kind: "memory" });
     await client.context.brief({ client: "codex", scope: "index" });
     expect(calls.map(({ url }) => url)).toEqual([
-      "https://acme.runelay.cloud/v1/skills?enabled=true",
+      "https://acme.runelay.cloud/v1/skills?enabled=true&folder=f1",
       "https://acme.runelay.cloud/v1/skills/deploy",
       "https://acme.runelay.cloud/v1/context/search?query=billing&kind=memory",
       "https://acme.runelay.cloud/v1/context/brief?client=codex&scope=index",

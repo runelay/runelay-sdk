@@ -8,9 +8,16 @@ export class SkillsResource {
     this.#client = client;
   }
 
-  async list({ query, enabled, visibility, cursor, limit }: SkillListParams = {}): Promise<Page<SkillListItem>> {
+  async list({
+    query,
+    enabled,
+    visibility,
+    folder,
+    cursor,
+    limit,
+  }: SkillListParams = {}): Promise<Page<SkillListItem>> {
     return this.#client.request("GET", "/v1/skills", {
-      query: { query, enabled, visibility, cursor: optionalCursor(cursor), limit: optionalLimit(limit) },
+      query: { query, enabled, visibility, folder, cursor: optionalCursor(cursor), limit: optionalLimit(limit) },
     });
   }
 

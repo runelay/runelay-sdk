@@ -75,6 +75,7 @@ export type Memory = MemoryListItem & {
   links: string[];
   backlinks: string[];
   brokenLinks: string[];
+  receivedFrom: string | null;
   createdAt: string;
 };
 
@@ -114,6 +115,7 @@ export type SkillListItem = {
   enabled: boolean;
   fileCount: number;
   visibility: Visibility;
+  folderId: string | null;
   updatedAt: string;
 };
 
@@ -125,6 +127,7 @@ export type SkillFileRef = {
 export type Skill = SkillListItem & {
   body: string;
   files: SkillFileRef[];
+  receivedFrom: string | null;
   createdAt: string;
 };
 
@@ -132,6 +135,7 @@ export type SkillListParams = PageParams & {
   query?: string;
   enabled?: boolean;
   visibility?: Visibility;
+  folder?: string;
 };
 
 export type ContextHitKind = "memory" | "skill";
