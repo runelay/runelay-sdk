@@ -94,6 +94,14 @@ const hits = await runelay.context.search({ query: "billing", kind: "memory", li
 const { markdown } = await runelay.context.brief({ client: "claude", scope: "index" });
 ```
 
+Search matches words, not meaning. Put the question plus 3 short rewordings in the same `query`, up to 300 characters, with other words the saved note could use and one of them in another language. For a name, slug or code, send only that.
+
+```ts
+await runelay.context.search({
+  query: "customer wants the money back, refund purchase, card chargeback, estorno da compra",
+});
+```
+
 ## Errors
 
 Every API error throws `RunelayError` with `code`, `status`, `message` and `details`. When a policy asks for approval, the call throws `ApprovalRequiredError`, which also carries `approvalId` (`null` if the server sent none). A response that is not a runelay envelope throws `RunelayError` with code `INVALID_RESPONSE`.
