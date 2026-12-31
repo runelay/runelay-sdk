@@ -89,9 +89,7 @@ client.context.brief(client="claude", scope="index")
 Search matches words, not meaning. Put the question plus 3 short rewordings in the same `query`, up to 300 characters, with other words the saved note could use and one of them in another language. For a name, slug or code, send only that.
 
 ```python
-client.context.search(
-    "customer wants the money back, refund purchase, card chargeback, estorno da compra"
-)
+client.context.search("customer wants the money back, refund purchase, card chargeback, estorno da compra")
 ```
 
 ## Responses
